@@ -1,4 +1,109 @@
-import Link from 'next/link'; import {notFound} from 'next/navigation'; import {tr} from '../content'; import type {Metadata} from 'next';
-export function generateStaticParams(){return [{lang:'pt'},{lang:'en'}]}
-export async function generateMetadata({params}:{params:Promise<{lang:string}>}):Promise<Metadata>{const {lang}=await params;return {title:{default:'LP Global Affairs | Global Affairs',template:'%s | LP Global Affairs'},description:tr(lang,'Consultoria estratégica internacional e mobilidade global.','International strategic advisory and global mobility.')}}
-export default async function Layout({children,params}:{children:React.ReactNode,params:Promise<{lang:string}>}){const {lang}=await params;if(!['pt','en'].includes(lang))notFound(); const t=(p:string,e:string)=>tr(lang,p,e);return <div lang={lang==='pt'?'pt-BR':'en'}><header><Link className="brand" href={`/${lang}`}><span className="mark">Λ</span><span>LP Global Affairs<small>GLOBAL AFFAIRS</small></span></Link><nav><Link href={`/${lang}/about`}>{t('Sobre','About')}</Link><Link href={`/${lang}#services`}>{t('Soluções','Services')}</Link><Link href={`/${lang}/destinations`}>{t('Destinos','Destinations')}</Link><Link href={`/${lang}/private-office`}>Private Office</Link></nav><div className="langs"><Link href="/pt">PT</Link> / <Link href="/en">EN</Link></div><Link className="btn outline" href={`/${lang}/contact`}>{t('Contato','Contact')}</Link></header>{children}<footer><div><div className="brand">LP Global Affairs</div><p>Beyond Borders. Beyond Limits.</p></div><div><Link href={`/${lang}/privacy`}>{t('Privacidade','Privacy')}</Link> · <Link href={`/${lang}/terms`}>{t('Termos','Terms')}</Link><p>© {new Date().getFullYear()} LP Global Affairs</p></div><p>{t('Consultoria independente. Resultados sujeitos à legislação e elegibilidade.','Independent advisory. Outcomes subject to law and eligibility.')}</p></footer></div>}
+
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import MobileNav from "./MobileNav";
+import "./boutique.css";
+import "./global-boutique.css";
+
+export function generateStaticParams() {
+  return [{ lang: "pt" }, { lang: "en" }];
+}
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ lang: string }>
+}): Promise<Metadata> {
+  const { lang } = await params;
+
+  return {
+    title: {
+      default: "LP Global Affairs | Independent Private Advisory",
+      template: "%s | LP Global Affairs"
+    },
+    description: lang === "en"
+      ? "Independent international strategic advisory."
+      : "Boutique independente de consultoria estratégica internacional.",
+    icons: {
+      icon: "/lp-icon.svg"
+    }
+  };
+}
+
+export default async function Layout({
+  children,
+  params
+}: {
+  children: React.ReactNode;
+  params: Promise<{ lang: string }>
+}) {
+  const { lang } = await params;
+
+  if (!["pt", "en"].includes(lang)) notFound();
+
+  const en = lang === "en";
+
+  return (
+    <div className="lp-site" lang={en ? "en" : "pt-BR"}>
+
+      <div className="ab lp-global-header">
+        <MobileNav lang={lang} />
+      </div>
+
+      {children}
+
+      <footer className="lp-global-footer">
+        <div className="lp-footer-main">
+
+          <Link href={`/${lang}`} className="lp-footer-logo">
+            LP
+            <small>GLOBAL AFFAIRS</small>
+          </Link>
+
+          <div className="lp-footer-signature">
+            INDEPENDENT PRIVATE ADVISORY
+            <span>
+              DISCRETION · INTELLIGENCE · GLOBAL PERSPECTIVE
+            </span>
+          </div>
+
+          <Link
+            className="lp-footer-contact"
+            href={`/${lang}/contact`}
+          >
+            {en ? "Private enquiries" : "Contato privado"} ↗
+          </Link>
+
+        </div>
+
+        <div className="lp-footer-bottom">
+
+          <span>
+            © {new Date().getFullYear()} LP Global Affairs
+          </span>
+
+          <div>
+            <Link href={`/${lang}/privacy`}>
+              {en ? "Privacy" : "Privacidade"}
+            </Link>
+
+            <span> · </span>
+
+            <Link href={`/${lang}/terms`}>
+              {en ? "Terms" : "Termos"}
+            </Link>
+          </div>
+
+          <span>
+            {en
+              ? "Independent advisory. Subject to applicable law."
+              : "Consultoria independente. Sujeita à legislação aplicável."}
+          </span>
+
+        </div>
+      </footer>
+
+    </div>
+  );
+}

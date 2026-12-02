@@ -13,3 +13,183 @@ body:has(main.ab) header:not(.ab-nav):not(main.ab header) {
 body:has(main.ab) footer:not(main.ab footer) {
     display: none !important;
 }
+
+
+/* LP GLOBAL AFFAIRS — PREMIUM MOBILE NAVIGATION */
+
+.ab .lp-responsive-nav {
+    position: relative;
+    z-index: 100;
+    background: #0c2017;
+    border-bottom: 1px solid #cdb17b35;
+}
+
+.lp-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.ab .lp-menu-toggle {
+    display: none;
+}
+
+.ab .lp-mobile-panel {
+    display: none;
+}
+
+.ab .lp-mobile-panel[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+
+    .ab .lp-responsive-nav {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 6%;
+        min-height: 90px;
+        gap: 12px;
+    }
+
+    .ab .lp-responsive-nav .ab-logo {
+        font-size: 42px;
+        line-height: 1;
+        letter-spacing: -.04em;
+    }
+
+    .ab .lp-responsive-nav .ab-logo small {
+        font-size: 7px;
+        letter-spacing: .23em;
+        margin-top: 7px;
+    }
+
+    .ab .lp-desktop-links {
+        display: none !important;
+    }
+
+    .ab .lp-nav-actions {
+        gap: 18px;
+    }
+
+    .ab .ab-lang {
+        font-size: 10px;
+        color: #cdb17b;
+        white-space: nowrap;
+    }
+
+    .ab .lp-menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 7px;
+        width: 44px;
+        height: 44px;
+        padding: 8px;
+        background: transparent;
+        border: 1px solid #cdb17b65;
+        border-radius: 0;
+        cursor: pointer;
+    }
+
+    .lp-menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 1px;
+        background: #cdb17b;
+        transition: transform .25s ease;
+    }
+
+    .lp-menu-toggle.is-open span:first-child {
+        transform: translateY(4px) rotate(45deg);
+    }
+
+    .lp-menu-toggle.is-open span:last-child {
+        transform: translateY(-4px) rotate(-45deg);
+    }
+
+    .ab .lp-mobile-panel:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
+        background: #0c2017;
+        padding: 35px 7% 30px;
+        border-top: 1px solid #cdb17b35;
+        border-bottom: 1px solid #cdb17b70;
+        box-shadow: 0 25px 50px #0005;
+        animation: lpMenuIn .25s ease both;
+    }
+
+    .lp-mobile-kicker {
+        color: #cdb17b;
+        font: 9px Arial, sans-serif;
+        letter-spacing: .18em;
+        margin-bottom: 22px;
+    }
+
+    .ab .lp-mobile-panel .lp-mobile-link {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 20px 0;
+        border-bottom: 1px solid #cdb17b30;
+        font-family: Georgia, serif;
+        font-size: 27px;
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: -.02em;
+        color: #f4efe4;
+    }
+
+    .lp-menu-number {
+        font: 10px Arial, sans-serif;
+        color: #cdb17b;
+        letter-spacing: .12em;
+    }
+
+    .lp-menu-arrow {
+        margin-left: auto;
+        color: #cdb17b;
+        font-size: 18px;
+    }
+
+    .ab .lp-mobile-panel .lp-private-button {
+        display: block;
+        padding: 17px 10px;
+        margin-top: 30px;
+        text-align: center;
+        border: 1px solid #cdb17b;
+        color: #cdb17b;
+        font: 10px Arial, sans-serif;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+    }
+
+    .lp-mobile-signature {
+        text-align: center;
+        color: #cdb17b;
+        font: 8px/2 Arial, sans-serif;
+        letter-spacing: .18em;
+        margin-top: 28px;
+    }
+}
+
+@keyframes lpMenuIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lp-mobile-panel { animation: none !important; }
+    .lp-menu-toggle span { transition: none !important; }
+}
