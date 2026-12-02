@@ -1,0 +1,12 @@
+export const services = [
+['citizenship','Cidadania internacional','Global citizenship','Análise de caminhos legais para aquisição de cidadania, elegibilidade e documentação.','Assessment of lawful citizenship pathways, eligibility and documentation.'],
+['residency','Residência internacional','Global residency','Planejamento de mobilidade, residência e estabelecimento em outras jurisdições.','Mobility, residency and relocation planning across jurisdictions.'],
+['banking','Arquitetura bancária','Global banking','Orientação sobre requisitos de instituições financeiras e diversificação bancária.','Guidance on financial institution requirements and banking diversification.'],
+['corporate','Estruturação empresarial','Corporate advisory','Estudo de jurisdições, governança e expansão de operações internacionais.','Jurisdiction assessment, governance and international business expansion.'],
+['wealth','Planejamento patrimonial','Wealth planning','Organização patrimonial, sucessão e avaliação de riscos com profissionais habilitados.','Asset organization, succession and risk assessment with qualified professionals.'],
+['intelligence','Inteligência estratégica','Strategic intelligence','Pesquisa de mercados, riscos jurisdicionais e informações para decisões estratégicas.','Market research, jurisdictional risks and strategic decision support.'],
+['tax','Planejamento tributário','Tax advisory','Coordenação de análises de residência fiscal e obrigações com especialistas locais.','Coordination of tax residency and compliance assessments with local specialists.'],
+['private-office','Private Office','Private Office','Coordenação personalizada de projetos internacionais complexos para famílias e empresários.','Personalized coordination of complex international projects for families and entrepreneurs.']
+];
+export const destinations=[['Paraguai','Paraguay','Residência e negócios','Residency and business'],['Estônia','Estonia','Empreendedorismo digital e e-Residency','Digital entrepreneurship and e-Residency'],['Emirados Árabes Unidos','United Arab Emirates','Residência e negócios','Residency and business'],['Albânia','Albania','Mobilidade e análise de elegibilidade','Mobility and eligibility assessment'],['Vanuatu','Vanuatu','Análise de programas de cidadania','Citizenship program assessment'],['São Cristóvão e Névis','Saint Kitts and Nevis','Análise de programas de cidadania','Citizenship program assessment']];
+export const tr=(lang:string,pt:string,en:string)=>lang==='pt'?pt:en;
