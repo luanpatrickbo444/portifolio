@@ -1,93 +1,42 @@
-# vinext-starter
+# LP Technology — Luan Patrick
 
-A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.
+Site corporativo multipágina em Next.js App Router e React. Não utiliza HTML injetado, bibliotecas externas de interface ou CDN para fontes. Componentes de navegação, foto, filtros e contato usam React; as páginas de conteúdo usam Server Components.
 
-## Prerequisites
+## Executar no Kali Linux
 
-- Node.js `>=22.13.0`
-- Linux with `flock`, `curl`, and GNU `timeout`
+Requer Node.js 20.9+ (recomendado Node 22 LTS). Antes de alterar o domínio, preserve a foto **original**:
 
-## Sites Lifecycle
-
-The Sites lifecycle CLI runs the locked dependency install before returning this checkout. Edit the source under `app/`, then checkpoint when a coherent milestone is ready to inspect or share. The remote Sites builder runs `npm run build` against the pushed commit. Do not repeat install or build as a normal pre-checkpoint step.
-
-This starter does not use `wrangler.jsonc`.
-
-`install:ci` is intentionally a single, non-retrying `npm ci`. It refuses a concurrent install for the same project, consumes a matching image-seeded npm cache with `--prefer-offline` while retaining registry fallback for a missing cache object, otherwise downloads and verifies the complete vinext tarball recorded in `package-lock.json`, limits npm to one socket, and terminates a stalled install. `build` applies a short timeout. These helpers target Linux and use GNU `timeout`; they are not native macOS scripts.
-
-Scripts that need writable project-scoped home, npm, XDG, and temporary paths use `scripts/sites-env.sh`. The `dev` and `start` scripts honor the caller's runtime environment and keep Wrangler logs inside the checkout. The generated `.sites-runtime/` directory is disposable and ignored by Git.
-
-## Included Shape
-
-- edit site code under `app/`
-- `app/chatgpt-auth.ts` provides optional dispatch-owned ChatGPT sign-in helpers
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/index.ts` reads the D1 binding from the Cloudflare Worker environment
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
-
-## Workspace Auth Headers
-
-OpenAI workspace sites can read the current user's email from `oai-authenticated-user-email`.
-
-SIWC-authenticated workspace sites may also receive `oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty `name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by `oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
+```bash
+npm run photo
+npm install
+npm run dev
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+Abra http://localhost:3000. Se o download falhar, copie o arquivo `luan-patrick-profissional.png` do repositório/site atual para `public/luan-patrick-profissional.png`. O componente também tenta a URL pública original como fallback, mas ela pode deixar de existir após a troca de deploy. O arquivo da foto não está incluído no ZIP porque o ambiente de criação não conseguiu baixá-lo. Não use uma imagem gerada para substituí-la.
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs optional or required ChatGPT sign-in:
+## Páginas
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send anonymous visitors through Sign in with ChatGPT.
-- In a Server Component, start sign-in with `<a href={chatGPTSignInPath(returnTo)} target="_top">`. The auth helper module is server-only; do not import it into a Client Component.
-- Do not use `fetch`, XHR, a client-side router, or a framework link that can prefetch the sign-in route. SIWC must start as a top-level navigation.
-- Never request the AuthAPI authorization endpoint directly. The dispatch-owned `/signin-with-chatgpt` route must start the SIWC flow.
-- Use `chatGPTSignOutPath(returnTo)` for browser sign-out links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because they depend on per-request identity headers.
+- `/`: apresentação institucional, fundador e projetos selecionados.
+- `/solucoes`: seis áreas de serviço.
+- `/setores`: 25 segmentos, organizados em cinco grupos.
+- `/projetos`: onze projetos com filtro por categoria.
+- `/projetos/[slug]`: página própria para cada projeto, com geração estática.
+- `/sobre`: trajetória e foto original.
+- `/contato`: formulário comercial que prepara um e-mail local, sem envio automático.
 
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the OAuth cookies, and identity header injection. Do not implement app routes for those reserved paths. Routes that do not import and call the helper remain anonymous-compatible.
+## Publicação
 
-SIWC establishes identity only; it does not prove workspace membership. Use the Sites hosting platform's access policy controls for workspace-wide restrictions, or enforce explicit server-side membership or allowlist checks.
+Execute `npm run build` e `npm start` para validar a versão de produção. Importe a pasta na Vercel como projeto Next.js. Faça o primeiro deploy em preview e mantenha a foto em `public/` antes de apontar o domínio. Não substitua os arquivos do projeto em produção sem backup. O ambiente de criação não tem acesso ao registro npm, portanto não foi executado o build completo.
 
-Use SIWC for account pages, user-specific dashboards, saved records, and write actions tied to the current ChatGPT user. Leave public content anonymous.
+## Conteúdo
 
-## Diagnostic Commands
+Edite `lib/content.js` para atualizar serviços, projetos, tecnologias e status; os setores estão em `lib/sectors.js`. A identidade visual está em `app/globals.css`; informações profissionais em `app/sobre/page.jsx` e `app/page.jsx`. As capas são ilustrações gráficas, não screenshots. Confirme autorização para publicar projetos institucionais e a informação sobre as 13 unidades. A formação acadêmica foi mantida de forma conservadora: ADS e especialização em Segurança da Informação; confirme titulações adicionais antes de publicar. LP Technology é proposta de marca e não razão social verificada. O contato comercial foi preservado do site original. Não há integração com CRM, servidor de envio de e-mails nem analytics.
 
-- `npm run install:ci`: perform the one bounded lockfile install
-- `npm run dev`: start the Vite/Vinext development server
-- `npm run build`: build the deployable Sites artifact
-- `npm run start`: start the built Vinext application
-- `npm test`: build and verify the rendered development-preview metadata
-- `npm run db:generate`: generate Drizzle migrations after schema changes
+## Atualização V3
+A seção de tecnologias em `/sobre` foi organizada em seis grupos. Edite `technologyGroups` em `lib/content.js`; tecnologias alternativas ficam marcadas com contorno tracejado e não representam experiência comprovada.
 
-Use build commands for targeted diagnosis after a remote failure, not as part of the normal checkpoint path.
+## Atualização V4
+Catálogo de 25 setores e 125 possibilidades de solução. Navegação por grupos, atalhos na página inicial e seleção automática do setor no formulário comercial. As possibilidades não representam experiência comprovada em todos os segmentos.
 
-The timeout defaults can be overridden for a controlled canary with `SITES_INSTALL_TIMEOUT`, `SITES_INSTALL_KILL_AFTER`, `SITES_BUILD_TIMEOUT`, and `SITES_BUILD_KILL_AFTER`. A timeout fails the command; the helpers never retry an unchanged install or build.
-
-## Learn More
-
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+### V4.1
+Corrige a quebra de linha e a responsividade da navegação de mercados. As regras do menu principal agora são restritas a #mainnav.
