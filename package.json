@@ -1,6 +1,6 @@
 {
   "name": "lp-technology",
-  "version": "6.4.0",
+  "version": "6.11.0",
   "private": true,
   "scripts": {
     "dev": "next dev",

@@ -29,7 +29,7 @@ Execute `npm run build` e `npm start` para validar a versão de produção. Impo
 
 ## Conteúdo
 
-Edite `lib/content.js` para atualizar serviços, projetos, tecnologias e status; os setores estão em `lib/sectors.js`. A identidade visual está em `app/globals.css`; informações profissionais em `app/(pt)/sobre/page.jsx` e `app/(pt)/page.jsx`. As capas são ilustrações gráficas, não screenshots. O responsável pelo site confirmou a autorização de divulgação do projeto de gestão de atestados e frequência do SENAI, com operação informada em 13 unidades. A autorização não foi verificada independentemente; não publique dados pessoais de alunos ou documentos internos. A formação acadêmica foi mantida de forma conservadora: ADS e especialização em Segurança da Informação; confirme titulações adicionais antes de publicar. LP Technology é proposta de marca e não razão social verificada. O contato comercial foi preservado do site original. Não há integração com CRM, servidor de envio de e-mails nem analytics.
+Edite `lib/content.js` para atualizar serviços, projetos, tecnologias e status; os setores estão em `lib/sectors.js`. A identidade visual está em `app/globals.css`; informações profissionais em `app/(pt)/sobre/page.jsx` e `app/(pt)/page.jsx`. As capas são ilustrações gráficas, não screenshots. O responsável pelo site confirmou a autorização de divulgação do projeto de gestão de atestados e frequência do SENAI Mato Grosso, com operação informada em 13 unidades. A autorização não foi verificada independentemente; não publique dados pessoais de alunos ou documentos internos. A formação acadêmica foi mantida de forma conservadora: ADS e especialização em Segurança da Informação; confirme titulações adicionais antes de publicar. LP Technology é proposta de marca e não razão social verificada. O contato comercial foi preservado do site original. Não há integração com CRM, servidor de envio de e-mails nem analytics.
 
 ## Atualização V3
 A seção de tecnologias em `/sobre` foi organizada em seis grupos. Edite `technologyGroups` em `lib/content.js`; tecnologias alternativas ficam marcadas com contorno tracejado e não representam experiência comprovada.
@@ -71,3 +71,16 @@ Catálogo bilíngue AWS e Microsoft Azure com 13 famílias de serviços por prov
 
 ## V6.4 — Página Sobre
 Redesign restrito a `/sobre` e `/en/about`: perfil, credenciais, navegação por seção, sete categorias tecnológicas expansíveis e catálogo cloud recolhido. A fotografia existente e demais rotas foram preservadas.
+
+## V6.9 — Presença internacional
+
+- Presença empresarial no Brasil (Mato Grosso) e Estados Unidos (Miami, Flórida), conforme informação do fundador.
+- Seção bilíngue na home e na página Sobre, indicador de dois países, cabeçalho, rodapé, contato e metadados atualizados. Não são informados endereços físicos, razão social ou número de registro.
+- Fotografia e demais projetos preservados.
+
+## V6.10 — Localização no Brasil
+
+- Presença empresarial brasileira atualizada para Florianópolis, Santa Catarina, nas versões PT e EN. As referências ao SENAI Mato Grosso permanecem inalteradas.
+
+## V6.11 — Localização nos Estados Unidos
+- Presença empresarial em Miami, Flórida, nas versões PT e EN.

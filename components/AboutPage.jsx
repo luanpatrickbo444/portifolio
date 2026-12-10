@@ -8,6 +8,7 @@ import {technologyGroups as techPT} from '../lib/content';
 import {technologyGroups as techEN} from '../lib/content-en';
 import {cloudCatalog} from '../lib/cloud';
 import CloudStack from './CloudStack';
+import GlobalPresence from './GlobalPresence';
 import '../app/about.css';
 
 const copy = {
@@ -15,11 +16,11 @@ const copy = {
     label:'Sobre nós', title:'Engenharia de software com visão de negócio.', description:'Conheça a LP Technology, seu fundador e as competências que orientam nossas soluções para empresas em todo o mundo.',
     links:['Perfil profissional','Princípios','Tecnologias','Cloud Computing','Metodologia'],
     founder:'Fundador e desenvolvedor', name:'Luan Patrick Boraschi Santos',
-    intro:'Formado em Análise e Desenvolvimento de Sistemas, especialista em Segurança da Informação e instrutor de tecnologia no SENAI.',
+    intro:'Formado em Análise e Desenvolvimento de Sistemas, especialista em Segurança da Informação e professor de ensino superior na área de Tecnologia da Informação no SENAI.',
     bio:'Minha atuação reúne desenvolvimento de software, arquitetura de aplicações, bancos de dados, segurança, automação e ensino de tecnologia. Trabalho desde a análise de requisitos até a implantação, conectando as decisões técnicas às necessidades do negócio.',
     company:'A LP Technology reúne essas competências em uma atuação orientada a resultados, com transparência técnica e proximidade com o cliente.',
-    credentials:[['book','Formação','Análise e Desenvolvimento de Sistemas'],['shield','Especialização','Segurança da Informação'],['case','Atuação profissional','Instrutor de tecnologia no SENAI']],
-    global:'Do Brasil para o mundo', globalText:'Atendimento remoto a empresas de diferentes portes, setores e regiões.', contact:'Conversar sobre um projeto', projects:'Conhecer projetos',
+    credentials:[['book','Formação','Análise e Desenvolvimento de Sistemas'],['shield','Especialização','Segurança da Informação'],['case','Atuação profissional','Professor de Ensino Superior em TI — SENAI']],
+    contact:'Conversar sobre um projeto', projects:'Conhecer projetos',
     valuesKicker:'Nossa atuação', valuesTitle:'Princípios que orientam cada projeto.', values:[['shield','Segurança','Proteção de informações e controle de acesso desde a arquitetura.'],['grid','Qualidade técnica','Código organizado, decisões justificadas e evolução sustentável.'],['flow','Transparência','Escopo claro, diálogo direto e acompanhamento das entregas.']],
     techKicker:'Ecossistema tecnológico', techTitle:'Tecnologias e abordagens', techText:'Escolhemos a tecnologia conforme as necessidades, a segurança e a escala de cada solução. Explore as categorias para conhecer as ferramentas de projetos anteriores e as alternativas para novos projetos.',
     legend:['Ecossistema de atuação','Alternativa conforme escopo'], techCount:'tecnologias e práticas', explore:'Explorar categoria',
@@ -29,11 +30,11 @@ const copy = {
     label:'About us', title:'Software engineering with a business perspective.', description:'Meet LP Technology, its founder and the capabilities behind our solutions for businesses worldwide.',
     links:['Professional profile','Principles','Technologies','Cloud Computing','Methodology'],
     founder:'Founder and developer', name:'Luan Patrick Boraschi Santos',
-    intro:'Degree in Systems Analysis and Development, specialization in Information Security and technology instructor at SENAI.',
+    intro:'Degree in Systems Analysis and Development, specialization in Information Security and a higher education lecturer in Information Technology at SENAI.',
     bio:'My work combines software development, application architecture, databases, security, automation and technology education. From requirements analysis to deployment, I connect technical decisions with business needs.',
     company:'LP Technology brings these capabilities together in a results-oriented practice, with technical transparency and close client collaboration.',
-    credentials:[['book','Education','Systems Analysis and Development'],['shield','Specialization','Information Security'],['case','Professional role','Technology instructor at SENAI']],
-    global:'From Brazil to the world', globalText:'Remote services for businesses of different sizes, industries and regions.', contact:'Discuss a project', projects:'Explore our projects',
+    credentials:[['book','Education','Systems Analysis and Development'],['shield','Specialization','Information Security'],['case','Professional role','Higher Education Lecturer in IT — SENAI']],
+    contact:'Discuss a project', projects:'Explore our projects',
     valuesKicker:'Our approach', valuesTitle:'Principles that guide every project.', values:[['shield','Security','Information protection and access control from the architecture stage.'],['grid','Technical quality','Organized code, justified decisions and sustainable evolution.'],['flow','Transparency','Clear scope, direct communication and delivery tracking.']],
     techKicker:'Technology ecosystem', techTitle:'Technologies and approaches', techText:'We select technology according to the needs, security and scale of each solution. Explore the categories to discover tools used in previous projects and alternatives for future projects.',
     legend:['Technology ecosystem','Alternative depending on scope'], techCount:'technologies and practices', explore:'Explore category',
@@ -63,7 +64,7 @@ export default function AboutPage({lang='pt'}) {
           </div>
         </div>
         <div className="about-credentials">{t.credentials.map(([icon,label,desc])=><article key={label}><div className="about-small-icon"><Icon name={icon} size={22}/></div><div><span>{label}</span><h3>{desc}</h3></div></article>)}</div>
-        <div className="about-global"><div className="about-global-icon"><Icon name="globe" size={30}/></div><div><h3>{t.global}</h3><p>{t.globalText}</p></div><span className="about-global-languages">PT / EN</span></div>
+        <GlobalPresence lang={lang} compact/>
       </div>
     </section>
     <section className="section soft about-principles" id="principles" aria-labelledby="about-values-title"><div className="container">
