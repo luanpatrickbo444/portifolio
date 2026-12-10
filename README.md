@@ -30,7 +30,7 @@ Execute `npm run build` e `npm start` para validar a versão de produção. Impo
 
 ## Conteúdo
 
-Edite `lib/content.js` para atualizar serviços, projetos, tecnologias e status; os setores estão em `lib/sectors.js`. A identidade visual está em `app/globals.css`; informações profissionais em `app/sobre/page.jsx` e `app/page.jsx`. As capas são ilustrações gráficas, não screenshots. Confirme autorização para publicar projetos institucionais e a informação sobre as 13 unidades. A formação acadêmica foi mantida de forma conservadora: ADS e especialização em Segurança da Informação; confirme titulações adicionais antes de publicar. LP Technology é proposta de marca e não razão social verificada. O contato comercial foi preservado do site original. Não há integração com CRM, servidor de envio de e-mails nem analytics.
+Edite `lib/content.js` para atualizar serviços, projetos, tecnologias e status; os setores estão em `lib/sectors.js`. A identidade visual está em `app/globals.css`; informações profissionais em `app/(pt)/sobre/page.jsx` e `app/(pt)/page.jsx`. As capas são ilustrações gráficas, não screenshots. Confirme autorização para publicar projetos institucionais e a informação sobre as 13 unidades. A formação acadêmica foi mantida de forma conservadora: ADS e especialização em Segurança da Informação; confirme titulações adicionais antes de publicar. LP Technology é proposta de marca e não razão social verificada. O contato comercial foi preservado do site original. Não há integração com CRM, servidor de envio de e-mails nem analytics.
 
 ## Atualização V3
 A seção de tecnologias em `/sobre` foi organizada em seis grupos. Edite `technologyGroups` em `lib/content.js`; tecnologias alternativas ficam marcadas com contorno tracejado e não representam experiência comprovada.
@@ -40,3 +40,35 @@ Catálogo de 25 setores e 125 possibilidades de solução. Navegação por grupo
 
 ### V4.1
 Corrige a quebra de linha e a responsividade da navegação de mercados. As regras do menu principal agora são restritas a #mainnav.
+
+## V5 — Design corporativo editorial
+
+Nova direção visual em azul-marinho, azul corporativo e branco, com cabeçalho fixo, hero editorial, moldura de liderança, cartões e capas conceituais de projetos, e padronização de todas as páginas. O CSS complementar `app/corporate.css` é importado depois de `globals.css`. A fotografia original, o conteúdo, os 25 segmentos e as rotas foram preservados; copie `public/luan-patrick-profissional.png` da instalação existente antes do deploy. Nenhuma imagem de projeto foi apresentada como screenshot real.
+
+## V6 — Português, English e atendimento mundial
+
+- As rotas originais permanecem em português; a versão inglesa está em `/en`, `/en/solutions`, `/en/industries`, `/en/projects`, `/en/about` e `/en/contact`. Cada estudo de caso possui versão correspondente sob `/en/projects/[slug]`.
+- Seletor PT/EN no cabeçalho, com troca para a página equivalente e preservação de query string e hash na navegação normal. Rotas e documentos HTML independentes com `lang`, metadados, canonical e hreflang. Sitemap com 34 URLs.
+- Traduções dos serviços, 25 setores, 125 soluções possíveis, 11 projetos, formulários e tecnologias. Conteúdo inglês em `lib/content-en.js`, `lib/sectors-en.js`, `components/en/` e `app/(en)/en/`. Mantenha os IDs e slugs consistentes ao atualizar as duas versões.
+- Atendimento mundial remoto, a partir do Brasil, sem alegação de escritórios no exterior. Formulário inclui país/região.
+- Extraia em uma pasta nova (`lp-technology-corporate-v6`) para não manter as páginas antigas, que conflitam com os novos route groups. Copie a fotografia da versão anterior para a nova pasta `public/`. O ZIP não contém o arquivo original.
+- Validação realizada: transpile de JSX/JS com TypeScript e renderização simulada de 34 rotas, verificação dos links internos e 70 checagens de viewport em Chromium (320–1440 px). Não foi executado o build Next.js nem o teste de hidratação real por falta de dependências instaladas. Execute `npm install && npm run build` localmente antes de publicar.
+
+## V6.1 — Aplicativos mobile / Mobile apps
+
+- Nova solução comercial Android/iOS, com ícone próprio, na home, soluções e formulário em PT/EN.
+- Nova categoria no ecossistema tecnológico com React Native, Expo, Flutter, Android Studio, Jetpack Compose, SwiftUI, Xcode, entre outras opções. Swift e Dart adicionados à lista de linguagens.
+- As novas tecnologias mobile permanecem classificadas como alternativas conforme escopo, sem declarar experiência comprovada ou aplicativos já publicados.
+- Atualização incremental: extraia sobre a pasta V6 existente. O ZIP não inclui nem substitui a fotografia original em public/. Execute npm run build localmente antes do deploy.
+
+## V6.2 — Cloud Computing
+
+Catálogo bilíngue AWS e Microsoft Azure com 13 famílias de serviços por provedor e práticas multicloud. Disponível em Sobre/About e Soluções/Solutions, com categorias expansíveis e referências aos catálogos oficiais. Serviços são opções avaliadas conforme o escopo, não certificações ou parcerias. Mantém a estrutura V6 e a fotografia local existente.
+
+## V6.3 — Ruby e Ruby on Rails
+
+- Ruby adicionado às linguagens de programação e Ruby on Rails aos frameworks de back-end, em português e inglês, como alternativas conforme o escopo.
+- Preservados todos os demais recursos da V6.2.
+
+## V6.4 — Página Sobre
+Redesign restrito a `/sobre` e `/en/about`: perfil, credenciais, navegação por seção, sete categorias tecnológicas expansíveis e catálogo cloud recolhido. A fotografia existente e demais rotas foram preservadas.
