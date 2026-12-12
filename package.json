@@ -1,19 +1,20 @@
 {
-  "name": "lp-technology",
-  "version": "6.11.0",
+  "name": "lp-global",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "photo": "node scripts/download-photo.mjs"
+    "dev": "next dev --webpack -H 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start"
   },
   "dependencies": {
-    "next": "^16.0.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
-  },
-  "engines": {
-    "node": ">=20.9.0"
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource/instrument-serif": "5.3.1",
+    "d3-geo": "3.1.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
   }
 }

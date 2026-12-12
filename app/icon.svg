@@ -1,0 +1,12 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 128 128">
+  <rect width="128" height="128" fill="#0c2017"/>
+  <rect x="7" y="7" width="114" height="114"
+        fill="none" stroke="#c9b184" stroke-width="1"/>
+  <text x="64" y="82"
+        text-anchor="middle"
+        font-family="Georgia,serif"
+        font-size="65"
+        fill="#c9b184">LP</text>
+</svg>
