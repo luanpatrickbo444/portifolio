@@ -2,7 +2,7 @@
 
 Use Node.js 22 ou 24 com npm. Na pasta do projeto, rode `npm ci && npm run dev` e acesse http://127.0.0.1:3000/pt. Para produção, rode `npm run build && npm start`.
 
-- app/site.jsx reúne a interface, textos PT/EN, formulário e número de WhatsApp. O envio depende de confirmação no aplicativo.
+- app/site.jsx reúne a página inicial e a navegação. app/information/contact.jsx contém o formulário e o número de WhatsApp. app/information/copy.js contém os termos e a privacidade em PT e EN. O envio depende de confirmação no aplicativo.
 - app/data.js contém áreas e coordenadas aproximadas dos países. O globo usa Natural Earth via world-atlas.
 - app/style.css controla cores, tipografia, movimentos e layout. Imagens geradas para o projeto estão em public. Fontes servidas localmente via Fontsource.
 - Antes de publicar, valide textos institucionais, termos de uso e política de privacidade. O formulário monta um link do WhatsApp com os dados preenchidos. Evite informações sensíveis.

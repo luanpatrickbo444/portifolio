@@ -1290,3 +1290,108 @@ header:not(.solid) {
     height: 68%;
   }
 }
+.info-page {
+  padding-top: max(145px, 10vw);
+}
+.info-page h1 {
+  max-width: 18ch;
+}
+.info-page > p,
+.document-body p {
+  max-width: 66ch;
+}
+.enquiry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  max-width: 740px;
+}
+.enquiry details {
+  width: 100%;
+  border-color: #ffffff40;
+}
+.enquiry summary {
+  font:
+    600 16px/1.6 "Manrope Variable",
+    sans-serif;
+  justify-content: space-between;
+  padding: 15px 0;
+  gap: 14px;
+}
+.enquiry summary i {
+  margin-left: auto;
+}
+.enquiry-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 8px 0 24px;
+}
+.enquiry .fine {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 65ch;
+}
+.info-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin: 32px 0 0;
+  font-size: 15px;
+}
+.info-links a,
+.back-link,
+.document-body aside a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.document-body {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) minmax(0, 720px);
+  gap: 7vw;
+  align-items: start;
+  margin-top: 50px;
+}
+.document-body aside {
+  top: 96px;
+  position: sticky;
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 20px;
+  border: 1px solid #ffffff30;
+}
+.document-body ol {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+.document-body li + li {
+  margin-top: 8px;
+}
+.document-body section {
+  padding: 0 0 24px;
+  scroll-margin-top: 96px;
+}
+.document-body h2 {
+  font-size: clamp(31px, 3vw, 52px);
+  margin: 0 0 14px;
+}
+.document-body p {
+  margin: 0 0 18px;
+}
+@media (max-width: 760px) {
+  .document-body,
+  .enquiry-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .document-body aside {
+    position: static;
+  }
+  .info-page {
+    padding-top: 118px;
+  }
+  .document-page h1 {
+    font-size: clamp(44px, 12vw, 64px);
+  }
+}
