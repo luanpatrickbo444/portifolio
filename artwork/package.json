@@ -1,0 +1,12 @@
+{
+  "name": "lbx-render",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "posters": "node preview.mjs",
+    "video": "node preview.mjs --video"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}
